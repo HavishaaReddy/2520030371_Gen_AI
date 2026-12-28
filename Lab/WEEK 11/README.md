@@ -13,8 +13,8 @@ Files:
 7. requirements.txt: Contains the Python libraries needed to run the experiment, including transformers, torch, pandas, matplotlib, fastapi, and uvicorn.
 8. sweep_raw.csv: Stores all generated answers along with their word counts, seeds, automatic labels, and a reviewed_label column for manual checking.
 9. sweep_summary.csv: Shows the overall results for each sampling setting, including pass rate, number of different labels, and average word count.
-10. pass_rate.png: Displays a bar chart comparing the pass rates of different sampling settings.
 
-Output: Running python sweep.py generates three output files: sweep_raw.csv, sweep_summary.csv, and pass_rate.png. These files contain the generated answers, overall results, and a bar chart comparing the pass rates. Running python review.py compares the automatic labels with manually checked labels and displays the final results for each sampling setting.
+
+Output: Running python sweep.py generates two output files: sweep_raw.csv and sweep_summary.csv These files contain the generated answers, overall results. Running python review.py compares the automatic labels with manually checked labels and displays the final results for each sampling setting.
 
 Conclusion: This experiment shows that greedy decoding and low-temperature settings give more accurate and consistent answers for factual and DSA questions. Greedy decoding achieved the highest pass rate of around 70%, followed by low temperature (T=0.3) with around 60%. Higher temperature (T=1.2) achieved around 55%, while T=1.2 + k=10 and T=1.2 + p=0.9 achieved around 50%. This shows that increasing randomness can reduce accuracy and lead to more mistakes in the generated answers.
